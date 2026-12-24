@@ -1,5 +1,5 @@
 // Webwall renderer: one click-through web view per monitor on the layer-shell
-// "bottom" layer. Runs in its own process so a heavy page cannot take the
+// "background" layer, above Omarchy's own wallpaper and below every widget. Runs in its own process so a heavy page cannot take the
 // Omarchy shell down. Last three arguments: settings file, "online"/"offline", page URL.
 // Play mode and sound are re-read from the settings file, so they switch without a reload.
 import QtQuick
@@ -59,7 +59,7 @@ QtObject {
         : Qt.FramelessWindowHint | Qt.WindowTransparentForInput | Qt.WindowDoesNotAcceptFocus
 
       LayerShell.Window.scope: "webwall"
-      LayerShell.Window.layer: LayerShell.Window.LayerBottom
+      LayerShell.Window.layer: LayerShell.Window.LayerBackground
       LayerShell.Window.anchors: LayerShell.Window.AnchorTop | LayerShell.Window.AnchorBottom
         | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight
       LayerShell.Window.exclusionZone: -1

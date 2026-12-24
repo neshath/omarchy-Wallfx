@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.neshath.webwall",
   "name": "Webwall",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "neshath",
   "description": "Use three.js and other local web scenes as your Omarchy wallpaper.",
   "keepLoaded": true,
