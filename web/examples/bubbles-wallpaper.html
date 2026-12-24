@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Bubbles wallpaper</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{background:linear-gradient(#07060f,#1b1245 55%,#6a2468 85%,#a02f78)}
+  canvas{display:block}
+</style></head>
+<body>
+<script type="importmap">{"imports":{"three":"../build/three.module.js","three/addons/":"./jsm/"}}</script>
+<script type="module">
+// Drifting iridescent bubbles. Idea from the three.js "stereo" spheres example (MIT);
+// rebuilt with its own soap-film shader and no images.
+import * as THREE from 'three';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 50);
+camera.position.z = 8;
+const material = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false,
+  uniforms: { time: { value: 0 } },
+  vertexShader: `
+    varying vec3 vNormal, vView, vLocal;
+    void main() {
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      vNormal = normalize(normalMatrix * normal);
+      vView = -mv.xyz;
+      vLocal = position + modelMatrix[3].xyz * 0.37;
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader: `
+    uniform float time;
+    varying vec3 vNormal, vView, vLocal;
+    void main() {
+      vec3 n = normalize(vNormal), v = normalize(vView);
+      float facing = max(dot(n, v), 0.0);
+      float rim = pow(1.0 - facing, 2.2);
+      // thin-film colour: film thickness swirls slowly across the surface
+      float film = facing * 1.6
+        + 0.28 * sin(vLocal.y * 4.0 + time * 0.7 + sin(vLocal.x * 3.0 - time * 0.4) * 1.8)
+        + 0.18 * sin(vLocal.z * 5.0 - time * 0.5);
+      vec3 rainbow = 0.55 + 0.45 * cos(6.2832 * (film + vec3(0.0, 0.33, 0.67)));
+      float key  = pow(max(dot(n, normalize(vec3(-0.5, 0.65, 0.58))), 0.0), 90.0);
+      float soft = pow(max(dot(n, normalize(vec3(-0.45, 0.55, 0.70))), 0.0), 12.0) * 0.18;
+      float back = pow(max(dot(n, normalize(vec3(0.6, -0.65, 0.45))), 0.0), 24.0) * 0.5;
+      float edge = smoothstep(0.0, 0.12, facing);
+      float alpha = clamp((0.04 + rim * 0.85) * edge + key + soft + back * 0.6, 0.0, 1.0);
+      vec3 col = mix(rainbow, vec3(1.0), clamp(key + soft, 0.0, 1.0));
+      col = mix(col, vec3(0.45, 0.95, 1.0), back);
+      gl_FragColor = vec4(col, alpha);
+    }`
+});
+const geometry = new THREE.SphereGeometry(1, 48, 24);
+const rand = (a, b) => a + Math.random() * (b - a);
+const bubbles = Array.from({ length: 42 }, () => {
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.scale.setScalar(rand(0.12, 0.65));
+  mesh.position.set(rand(-8, 8), rand(-5, 5), rand(-4, 2));
+  scene.add(mesh);
+  return { mesh, x: mesh.position.x, speed: rand(0.15, 0.5), phase: rand(0, 6.28) };
+});
+
+function resize() {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+}
+addEventListener('resize', resize);
+resize();
+
+let last = 0, time = 0;
+renderer.setAnimationLoop((now) => {
+  if (now - last < 1000 / 30 - 1) return;          // 30 FPS cap
+  const dt = Math.min(0.1, (now - last) / 1000);
+  last = now; time += dt;
+  for (const b of bubbles) {
+    b.mesh.position.y += b.speed * dt;
+    if (b.mesh.position.y > 6) b.mesh.position.y = -6;
+    b.mesh.position.x = b.x + Math.sin(time * 0.6 + b.phase) * 0.35;
+  }
+  material.uniforms.time.value = time;
+  renderer.render(scene, camera);
+});
+</script>
+</body></html>
