@@ -71,7 +71,7 @@ Panel {
         spacing: Style.space(10)
 
         Text {
-          text: "Webwall"
+          text: "Wall FX"
           color: root.fg
           font.family: Style.font.family
           font.pixelSize: Style.font.title

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "io.github.neshath.webwall",
-  "name": "Webwall",
+  "name": "Wall FX",
   "version": "1.0.1",
   "author": "neshath",
   "description": "Use three.js and other local web scenes as your Omarchy wallpaper.",
@@ -12,7 +12,7 @@
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
-    "displayName": "Webwall",
+    "displayName": "Wall FX",
     "description": "Pick and toggle a web wallpaper",
     "category": "Appearance",
     "allowMultiple": false

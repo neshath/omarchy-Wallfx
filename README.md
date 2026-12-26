@@ -1,6 +1,8 @@
-# Webwall
+# Wall FX
 
 Use three.js and other local web scenes as your [Omarchy](https://omarchy.org) wallpaper. Scenes draw behind your windows, are click-through, and stop while every monitor shows a fullscreen window.
+
+Wall FX was previously called Webwall. The plugin ID, commands and settings paths still use `webwall`.
 
 ## Install
 
