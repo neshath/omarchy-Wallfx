@@ -1,11 +1,25 @@
-# Webwall
+# Wall FX
+
+![Wall FX: live web scenes as your Omarchy wallpaper](preview.png)
 
 Use three.js and other local web scenes as your [Omarchy](https://omarchy.org) wallpaper. Scenes draw behind your windows, are click-through, and stop while every monitor shows a fullscreen window.
+
+Wall FX was previously called Webwall. The plugin ID, commands and settings paths still use `webwall`.
+
+## Scenes
+
+Six scenes are included: Bubbles, Particle waves, Colour curves, Linked points, Foggy terrain and Shader swirl.
+
+![The six bundled scenes playing](docs/screens/scenes.gif)
+
+Bubbles on an Omarchy desktop:
+
+![The Bubbles scene behind the Omarchy bar](docs/screens/desktop.png)
 
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/neshath/omarchy-webwall.git --enable
+omarchy plugin add https://github.com/neshath/omarchy-wallfx.git --enable
 ```
 
 Remove with `omarchy plugin remove io.github.neshath.webwall`.
@@ -15,6 +29,8 @@ Requires `qt6-webengine` and `layer-shell-qt`.
 ## Your own scenes
 
 Put `.html` files (games, shaders, loops) in `~/.config/omarchy/webwall/` and pick them from the bar panel.
+
+<img src="docs/screens/panel.png" alt="The Wall FX bar panel" width="332">
 
 - **Play mode** sends mouse and keyboard to the page. Show an empty workspace, click the desktop and play. Turn it off from the bar panel.
 - **Sound** is off by default.

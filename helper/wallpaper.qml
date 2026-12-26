@@ -1,4 +1,4 @@
-// Webwall renderer: one click-through web view per monitor on the layer-shell
+// Wall FX renderer: one click-through web view per monitor on the layer-shell
 // "background" layer, above Omarchy's own wallpaper and below every widget. Runs in its own process so a heavy page cannot take the
 // Omarchy shell down. Last three arguments: settings file, "online"/"offline", page URL.
 // Play mode and sound are re-read from the settings file, so they switch without a reload.

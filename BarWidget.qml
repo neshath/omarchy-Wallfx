@@ -51,7 +51,7 @@ BarWidget {
     bar: root.bar
     text: "\uf1b2"
     slotSize: Style.bar.statusSlot
-    tooltipText: "Webwall"
+    tooltipText: "Wall FX"
     onPressed: function(b) { if (root.bar) root.togglePanel() }
   }
 }
